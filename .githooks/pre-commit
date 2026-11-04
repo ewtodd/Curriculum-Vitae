@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rebuild README.md and cv_images/ previews from the current CV.pdf and
+# stage them, so every commit carries an up-to-date preview.
+# (Note: run via `core.hooksPath = .githooks`, which this repo relies on.)
+# Requires poppler_utils (pdftoppm), used by autoupdate.sh.
+
+./autoupdate.sh || exit 1
+
+git add README.md cv_images
